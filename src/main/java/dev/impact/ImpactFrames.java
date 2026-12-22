@@ -52,12 +52,8 @@ public final class ImpactFrames extends JavaPlugin implements Listener {
 
         long t = Math.max(1, getConfig().getLong("frame-ticks"));
         clear(p);
-        effect("add", p, "light");
+        effect("add", p);
         p.playSound(p, Sound.BLOCK_ANVIL_LAND, 0.6f, 1.8f);
-        Bukkit.getScheduler().runTaskLater(this, () -> {
-            effect("remove", p, "light");
-            effect("add", p, "dark");
-        }, t);
         Bukkit.getScheduler().runTaskLater(this, () -> clear(p), t * 2);
         return true;
     }
@@ -73,12 +69,12 @@ public final class ImpactFrames extends JavaPlugin implements Listener {
     }
 
     private void clear(Player p) {
-        effect("remove", p, "light");
-        effect("remove", p, "dark");
+        effect("remove", p);
     }
 
-    private void effect(String action, Player p, String name) {
+    // minecraft:invert ships with the game, so no resource pack is needed.
+    private void effect(String action, Player p) {
         if (p.isOnline())
-            Bukkit.dispatchCommand(silent, "minecraft:posteffect " + action + " " + p.getName() + " impact:" + name);
+            Bukkit.dispatchCommand(silent, "minecraft:posteffect " + action + " " + p.getName() + " minecraft:invert");
     }
 }
