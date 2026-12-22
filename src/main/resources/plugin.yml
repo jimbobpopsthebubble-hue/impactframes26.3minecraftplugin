@@ -1,0 +1,11 @@
+name: ImpactFrames
+version: 1.0
+main: dev.impact.ImpactFrames
+api-version: '26.3'
+commands:
+  impact:
+    description: Preview an impact frame
+    permission: impact.test
+permissions:
+  impact.test:
+    default: op
