@@ -13,11 +13,9 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class ImpactFrames extends JavaPlugin implements Listener {
     private final Map<UUID, Long> last = new HashMap<>();
     private final Set<Mob> frozen = new HashSet<>();
-    private CommandSender silent;
 
     @Override public void onEnable() {
         saveDefaultConfig();
-        silent = Bukkit.createCommandSender(msg -> {});
         getServer().getPluginManager().registerEvents(this, this);
     }
 
@@ -50,7 +48,7 @@ public final class ImpactFrames extends JavaPlugin implements Listener {
         if (now - last.getOrDefault(p.getUniqueId(), 0L) < getConfig().getLong("cooldown-ms")) return false;
         last.put(p.getUniqueId(), now);
 
-        long t = Math.max(1, getConfig().getLong("frame-ticks"));
+        long t = Math.max(4, getConfig().getLong("frame-ticks"));
         clear(p);
         effect("add", p);
         p.playSound(p, Sound.BLOCK_ANVIL_LAND, 0.6f, 1.8f);
@@ -75,6 +73,10 @@ public final class ImpactFrames extends JavaPlugin implements Listener {
     // minecraft:invert ships with the game, so no resource pack is needed.
     private void effect(String action, Player p) {
         if (p.isOnline())
-            Bukkit.dispatchCommand(silent, "minecraft:posteffect " + action + " " + p.getName() + " minecraft:invert");
+            {
+            String cmd = "minecraft:posteffect " + action + " " + p.getName() + " minecraft:invert";
+            boolean ok = Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd);
+            getLogger().info("Ran '" + cmd + "' -> " + ok);
+        }
     }
 }
